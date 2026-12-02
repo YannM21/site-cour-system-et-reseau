@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Fond plein (icône « maskable » : le contenu utile reste dans le cercle central de 80 %) -->
+  <rect width="512" height="512" fill="#1f3a5f"/>
+  <!-- Petit réseau : trois nœuds reliés -->
+  <g stroke="#d4b06a" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M150 360 L256 392 L362 360"/>
+  </g>
+  <g fill="#d4b06a">
+    <circle cx="150" cy="360" r="18"/>
+    <circle cx="256" cy="392" r="18"/>
+    <circle cx="362" cy="360" r="18"/>
+  </g>
+  <!-- Monogramme du site -->
+  <text x="256" y="300" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="190" letter-spacing="8" fill="#ffffff">SR</text>
+</svg>

@@ -1,0 +1,11 @@
+# Réglages locaux de Claude Code (le fichier de lancement du serveur de test reste versionné)
+.claude/*
+!.claude/launch.json
+
+# Fichier étranger au projet, présent à la racine du dossier de travail
+univers-observable.html
+
+# Système
+Thumbs.db
+desktop.ini
+.DS_Store

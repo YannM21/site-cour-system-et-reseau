@@ -1,0 +1,13 @@
+# Relecture m01 (suite) — corrections complémentaires
+
+- [gravité moyenne] content/m01/m01-c03.cours.js — `(MOK, <em>Machine Owner Key</em>), procédure abordée au chapitre m01-c04 avec la signature des pilotes.` → `(MOK, <em>Machine Owner Key</em>) : on importe cette clé avec <code>mokutil --import</code>, puis on confirme son enregistrement au redémarrage suivant, dans l'utilitaire MokManager lancé par le shim.` — renvoi circulaire : m01-c03 annonce la procédure MOK en m01-c04, et m01-c04 renvoie à m01-c03 (« comme vu au chapitre m01-c03 ») ; aucun des deux ne la donnait. Avec cette phrase, le renvoi de m01-c04 devient exact
+
+## Remarques sans correction directe
+
+Reprise après application des 89 corrections de relecture-m01.md (passages vérifiés présents dans les fichiers). Contrôles terminés : 37 blocs PowerShell analysés avec l'analyseur de Windows PowerShell 5.1 et 36 blocs Bash avec bash -n, sans erreur ; node tools/validate.js m01 --strict sans erreur après application des 89 corrections sur une copie du projet ; node --check des 11 fichiers. Cours m01-c04 et m01-c05 relus en entier : codes du Gestionnaire de périphériques, signature des pilotes (1607, HVCI, liste de blocage depuis 22H2), dmesg_restrict, MemTest86 signé, PrintNightmare, garanties ; formats de serveurs (42U = 1,87 m), BMC, RAID (capacités, pénalités d'écriture 4/6/2, reconstruction 14,8 h et 44,4 h, probabilité d'erreur 96 %), mdstat, espaces de stockage, onduleur (1 090 W, 1 363 W, 1 350 W, 1 980 W), ASHRAE 18-27 °C : aucune autre erreur.
+
+Sorties vérifiées par exécution réelle sur l'hôte : pnputil /enum-devices /problem sans correspondance (filtre /problem 10) affiche bien « Aucun appareil n'a été trouvé sur le système. » avec le code de sortie 0, comme l'affirment le cours et le TP de m01-c04 ; Get-WinEvent sur WHEA-Logger, Win32_PnPEntity et Get-PnpDevice (WD SES Device, code 28) conformes à l'exercice 1 de m01-c04.
+
+Deux corrections déjà appliquées reposent sur des références externes non consultables hors ligne : le modèle lsblk SAMSUNG MZVL2512HCJQ-00B00 (référence OEM du PM9A1 512 Go) dans m01-c01 et le nom pci.ids « Alder Lake-P PCH CNVi WiFi » (8086:51f0) dans m01-c04 ; à garder en tête si une vérification sur matériel réel est possible.
+
+Comptes et adresses MAC : aucune occurrence de Martin, Bernard ou Dupont mal attribuée dans m01 (j.martin, l.petit et adm.dupont sont employés conformément au §10) ; aucune adresse MAC dans le module. Référentiel : BMC de SRV-HV01 en 10.10.99.21 et onduleur 2 200 VA (1 980 W) cohérents entre cours m01-c05, exos m01-c05 et projet : l'item de docs/CORRECTIONS.md peut être reporté au §10 et clos.

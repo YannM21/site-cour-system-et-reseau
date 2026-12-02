@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parcours Systèmes &amp; Réseaux</title>
+  <meta name="description" content="Formation complète en systèmes et réseaux : cours, exercices corrigés, quiz, TP, projets et examen final. Fonctionne hors ligne.">
+  <meta name="theme-color" content="#1f3a5f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ssr.theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { /* stockage indisponible : thème système */ }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Ouvrir le sommaire" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">SR</span>
+      <span class="brand-text"><strong>Systèmes &amp; Réseaux</strong><small>Parcours de formation</small></span>
+    </a>
+    <form class="search" id="searchForm" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="searchInput" type="search" placeholder="Rechercher (ex. DHCP, chmod, VLAN)" aria-label="Rechercher dans le parcours" autocomplete="off">
+    </form>
+    <button class="icon-btn" id="themeBtn" aria-label="Basculer le mode sombre" title="Mode clair / sombre">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Sommaire"></nav>
+    <div class="scrim" id="scrim" hidden></div>
+    <main id="main" class="main" tabindex="-1">
+      <div class="loading">Chargement du parcours…</div>
+    </main>
+  </div>
+
+  <script src="content/manifest.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/quiz.js"></script>
+  <script src="assets/js/views.js"></script>
+  <script src="assets/js/chapter.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Application installable et hors ligne (PWA). Le service worker n'existe qu'en http(s) :
+    // en double-clic (file://), cette étape est simplement ignorée et le site fonctionne comme avant.
+    (function () {
+      if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+      var hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        // Nouvelle version du contenu installée : recharger une fois pour l'afficher.
+        if (hadController) location.reload();
+        hadController = true;
+      });
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function (err) {
+          console.warn("Mode hors ligne indisponible :", err && err.message ? err.message : err);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
