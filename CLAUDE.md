@@ -1,6 +1,7 @@
 # Site cours systèmes et réseaux
 
 Plateforme d'auto-formation 100 % locale : HTML, CSS, JS natifs. Aucun serveur, aucune dépendance externe, aucun CDN. Doit fonctionner en ouvrant index.html par double-clic (protocole file://).
+Publiée aussi en PWA installable et hors ligne sur GitHub Pages : https://yannm21.github.io/site-cour-system-et-reseau/ (dépôt public YannM21/site-cour-system-et-reseau, branche main, racine).
 
 ## Fichiers de pilotage (à lire en début de session)
 - PLAN.md : modules, chapitres, statuts. Source de vérité de l'avancement.
@@ -28,6 +29,9 @@ docs/CORRECTIONS.md             erreurs signalées par les agents, à trancher e
 tools/validate.js               contrôle du contenu : node tools/validate.js [mXX] [--strict]
 tools/apply-relecture.js        applique un rapport docs/notes-agents/relecture-mXX.md (une occurrence exacte par passage) : node tools/apply-relecture.js <rapport> [--dry-run]
 tools/plan-status.js            met à jour PLAN.md et ETAT.md : node tools/plan-status.js fait|projet|relu|agents|stats (voir l'en-tête)
+manifest.json, sw.js            PWA : manifest et service worker (sw.js GÉNÉRÉ, ne pas l'éditer)
+assets/icons/                   icônes de l'application (icon.svg, icon-192.png, icon-512.png)
+tools/build-sw.js               régénère sw.js à partir de tools/sw.template.js : node tools/build-sw.js
 tools/serve.js                  petit serveur HTTP de test (port 8765, déclaré dans .claude/launch.json)
 ```
 
@@ -37,6 +41,8 @@ tools/serve.js                  petit serveur HTTP de test (port 8765, déclaré
 - Schémas en SVG intégré ou `<pre class="schema">`, jamais d'image ni de lien externe (liens externes seulement dans l'onglet Vidéos).
 - Clés localStorage préfixées `ssr.` (`ssr.progress.v1`, `ssr.theme`, `ssr.notes.<id>`).
 - Un fichier n'est « fait » que s'il passe `node tools/validate.js <module>` (0 erreur).
+- Chemins toujours relatifs (jamais de « / » en tête) : le site est servi dans un sous-dossier GitHub Pages et en file://.
+- Après TOUTE modification du site (contenu, CSS, JS, index.html) : `node tools/build-sw.js` puis commit et push, sinon les utilisateurs hors ligne gardent l'ancienne version.
 - Ne pas modifier style.css ni les scripts de assets/js pour un seul chapitre : si un besoin est général, le faire une fois et le noter dans ETAT.md.
 
 ## Modèle de chapitre

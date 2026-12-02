@@ -6,6 +6,7 @@
 ## Où on en est
 - Dernière mise à jour : 2026-12-02. **Projet terminé** : les 81 chapitres, les 15 projets et l'examen final sont rédigés, relus ([R] partout dans PLAN.md) et testés.
 - Contrôles finaux : `node tools/validate.js --strict` → 0 erreur (321 794 mots de cours, 426 exercices, 1 184 questions de quiz, 60 questions d'examen + 3 cas pratiques) ; 440 routes affichées sans erreur JavaScript ni page vide via tools/serve.js (deux passages, le second après toutes les corrections) ; file:// vérifié avec Edge headless.
+- 2026-12-02 : site transformé en PWA (manifest.json, icônes 192/512, sw.js qui met en cache les 192 fichiers à l'installation ; service worker enregistré seulement en http(s), double-clic intact) et publié : https://yannm21.github.io/site-cour-system-et-reseau/ — vérifié en ligne (sous-dossier), hors ligne (serveur arrêté) et en file://.
 - Aucun agent en cours.
 - Prochaine étape exacte : aucune obligatoire. Pistes facultatives : traiter les points ouverts ci-dessous (sorties « exemple représentatif » à confronter à de vrais systèmes Debian/Cisco/AD, contrôle visuel de tous les schémas SVG).
 
@@ -25,6 +26,7 @@
 - 2026-11 (avant le 21) : SRV-SUP01 (Zabbix) et SRV-SAV01 (dépôt de sauvegarde) sous Debian 13, par cohérence avec m04.
 - 2026-11 (avant le 21) : 3 à 4 agents Opus à la fois, module par module ; exos lancés dès que les cours d'un module passent ; chaque agent limité aux fichiers manquants ou invalides et doté d'un sous-dossier temporaire à son nom. Conseiller : Fable 5.2 (choix utilisateur).
 - 2026-11-22 : adresses MAC des exemples = VirtualBox (`08:00:27`, laboratoire) ; SRV-HV01 reste Hyper-V en production (§10) — écarté : réécrire la capture du projet m05 en `00:15:5d`.
+- 2026-12-02 : PWA « cache d'abord », version du cache = empreinte du contenu calculée par tools/build-sw.js ; mise à jour automatique au rechargement. Dépôt public YannM21/site-cour-system-et-reseau (fourni par l'utilisateur au lieu de « cours-systeme-reseau »), identité Git locale YannM21 avec adresse noreply GitHub ; univers-observable.html et réglages locaux de .claude exclus par .gitignore ; fins de ligne LF (.gitattributes).
 - 2026-11-22 : chaque agent écrit ses remarques (erreurs de cours, ajouts au référentiel, sorties « exemple représentatif », incertitudes) au fil de l'eau dans `docs/notes-agents/<agent>.md` et ne renvoie qu'une ligne ; il écrit et valide un fichier à la fois — écarté : remarques dans le compte rendu final (perdues quand l'agent est coupé).
 - 2026-11-22 : PLAN.md au format liste à cases (statuts [ ] [~] [x] [R]) ; le validateur accepte ce format et l'ancien tableau. ETAT.md à la racine (docs/ETAT.md n'est plus qu'un renvoi).
 
